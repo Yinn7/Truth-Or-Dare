@@ -7,6 +7,7 @@ import './Gameplay.css'
 function Gameplay({ gameSettings, user, authLoading }) {
   const [question, setQuestion] = useState('Choose Truth or Dare to get started.')
   const [questionType, setQuestionType] = useState('')
+  const [questionSource, setQuestionSource] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0)
   const [round, setRound] = useState(1)
@@ -20,9 +21,10 @@ function Gameplay({ gameSettings, user, authLoading }) {
     setIsLoading(true)
     setQuestionType(type)
 
-    const nextQuestion = await getQuestion(gameSettings, type)
+    const nextQuestion = await getQuestion(gameSettings, type, question)
 
     setQuestion(nextQuestion.text)
+    setQuestionSource(nextQuestion.source)
     setIsLoading(false)
   }
 
@@ -48,6 +50,7 @@ function Gameplay({ gameSettings, user, authLoading }) {
 
     setQuestion('Choose Truth or Dare for the next player.')
     setQuestionType('')
+    setQuestionSource('')
     setSaveMessage('')
   }
 
@@ -109,6 +112,7 @@ function Gameplay({ gameSettings, user, authLoading }) {
         <p className="gameplay-card-label">Your question</p>
         <h2>{isLoading ? 'Loading a question...' : question}</h2>
         <p>{questionType ? `${questionType === 'truth' ? 'Truth' : 'Dare'} card` : 'Choose a card above.'}</p>
+        {questionSource === 'sample' && <p className="gameplay-question-source">Using a sample question while the API is unavailable.</p>}
       </div>
       <div className="gameplay-actions">
         <button

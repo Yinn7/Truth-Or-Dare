@@ -2,20 +2,22 @@ import sampleQuestions from '../data/sampleQuestions.js'
 
 const API_URL = 'https://api.it-bulls.com/truth-or-dare/v1/truth-or-dare.php'
 
-function getSampleQuestion(questionType) {
+function getSampleQuestion(questionType, previousQuestion) {
   const questions = sampleQuestions[questionType]
-  const randomIndex = Math.floor(Math.random() * questions.length)
+  const differentQuestions = questions.filter((question) => question !== previousQuestion)
+  const availableQuestions = differentQuestions.length > 0 ? differentQuestions : questions
+  const randomIndex = Math.floor(Math.random() * availableQuestions.length)
 
-  return questions[randomIndex]
+  return availableQuestions[randomIndex]
 }
 
-export async function getQuestion(gameSettings, questionType) {
+export async function getQuestion(gameSettings, questionType, previousQuestion = '') {
   const { mode, stage } = gameSettings
   const apiKey = import.meta.env.VITE_RAPIDAPI_KEY
 
   if (!apiKey) {
     return {
-      text: getSampleQuestion(questionType),
+      text: getSampleQuestion(questionType, previousQuestion),
       source: 'sample',
     }
   }
@@ -49,7 +51,7 @@ export async function getQuestion(gameSettings, questionType) {
     console.error('Could not load a question from the API:', error)
 
     return {
-      text: getSampleQuestion(questionType),
+      text: getSampleQuestion(questionType, previousQuestion),
       source: 'sample',
     }
   }
