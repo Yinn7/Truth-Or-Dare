@@ -12,18 +12,35 @@
   text-align: center;
 }
 
-.gameplay-types span {
+.gameplay-type {
+  width: 100%;
+  min-height: 70px;
   padding: 0.75rem;
   border: 1px solid rgb(62 91 163 / 22%);
   border-radius: 12px;
   background-color: rgb(242 210 255 / 55%);
+  box-shadow: none;
+  color: var(--deep-navy);
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
-.gameplay-types span:last-child {
+.gameplay-type:hover:not(:disabled) {
+  background-color: var(--thistle);
+}
+
+.gameplay-type:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.dare-button {
   border-color: rgb(117 203 209 / 60%);
   background-color: rgb(117 203 209 / 35%);
+}
+
+.dare-button:hover:not(:disabled) {
+  background-color: rgb(117 203 209 / 55%);
 }
 
 .gameplay-question {
@@ -34,6 +51,23 @@
   background: radial-gradient(ellipse at top right, rgb(62 91 163 / 40%), transparent 65%), var(--deep-navy);
   color: white;
   box-shadow: 0 16px 32px rgb(12 13 69 / 18%);
+}
+
+.gameplay-turn {
+  max-width: 400px;
+  margin: 0 auto 1rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.gameplay-turn p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.gameplay-turn strong {
+  color: var(--deep-navy);
 }
 
 .gameplay-card-label {
@@ -52,6 +86,7 @@
   font-size: clamp(1.25rem, 4vw, 1.5rem);
 }
 
+
 .gameplay-question > p:last-child {
   margin-bottom: 0;
   color: var(--alice-blue);
@@ -63,4 +98,41 @@
   color: var(--text-muted);
   font-size: 0.8125rem;
   text-align: center;
+}
+
+.gameplay-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.gameplay-secondary-button {
+  border-color: var(--dusk-blue);
+  background-color: transparent;
+  color: var(--dusk-blue);
+  box-shadow: none;
+}
+
+.gameplay-secondary-button:hover:not(:disabled) {
+  background-color: var(--alice-blue);
+}
+
+.gameplay-login-link {
+  align-self: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.gameplay-save-message {
+  margin: 0.75rem 0 0;
+  color: var(--dusk-blue);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
