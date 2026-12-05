@@ -3,13 +3,123 @@
   margin: 0 auto;
 }
 
-.login-placeholder {
-  padding-block: 2.5rem;
+.login .login-card {
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.login .login-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem;
+  border-radius: 12px;
+  background-color: var(--alice-blue);
+}
+
+.login .login-options button {
+  min-width: 0;
+  padding: 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--deep-navy);
+  box-shadow: none;
+}
+
+.login .login-options button[aria-pressed='true'] {
+  border-color: var(--dusk-blue);
+  background-color: var(--thistle);
+  font-weight: 700;
+}
+
+.login form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login label {
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.login input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: white;
+  color: var(--deep-navy);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.login input:focus-visible {
+  outline: 2px solid var(--dusk-blue);
+  outline-offset: 2px;
+}
+
+.login .login-help {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.login #password-help {
+  margin-top: -0.75rem;
+  margin-bottom: 1rem;
+}
+
+.login .login-submit {
+  width: 100%;
+}
+
+.login button:disabled,
+.login input:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.login .login-account {
   text-align: center;
 }
 
-.login-placeholder p {
-  margin-bottom: 0;
+.login .login-account p {
   color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.login .login-email {
+  overflow-wrap: anywhere;
+  color: var(--deep-navy);
+  font-weight: 600;
+}
+
+.login .login-error,
+.login .login-message {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.login .login-error {
+  background-color: #fff0f3;
+  color: #922542;
+}
+
+.login .login-message {
+  background-color: rgb(117 203 209 / 22%);
+  color: var(--deep-navy);
+}
+
+.login .login-guest {
+  margin: 1.5rem 0 0;
+  text-align: center;
   font-size: 0.875rem;
 }
