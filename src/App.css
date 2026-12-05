@@ -1,0 +1,13 @@
+.page-container {
+  width: min(100% - 3rem, 1040px);
+  min-height: calc(100svh - 88px);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 4rem;
+}
+
+@media (max-width: 600px) {
+  .page-container {
+    width: calc(100% - 2rem);
+    padding-top: 2rem;
+  }
+}

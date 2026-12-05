@@ -1,0 +1,97 @@
+.game-setup {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'mode players'
+    'level players';
+  gap: 1rem;
+}
+
+.setup-mode {
+  grid-area: mode;
+}
+
+.setup-players {
+  grid-area: players;
+}
+
+.setup-level {
+  grid-area: level;
+}
+
+.setup-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.setup-step {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--thistle);
+  color: var(--dusk-blue);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.setup-card-heading h2 {
+  margin-bottom: 0.25rem;
+}
+
+.setup-card-heading p,
+.setup-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.setup-value {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background-color: var(--thistle);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.setup-level-value {
+  border: 1px solid var(--pearl-aqua);
+  background-color: rgb(117 203 209 / 22%);
+  text-transform: capitalize;
+}
+
+.setup-player-placeholder {
+  display: grid;
+  align-content: center;
+  min-height: 180px;
+  padding: 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.setup-player-placeholder > p:first-child {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .setup-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'mode' 'players' 'level';
+  }
+
+  .setup-player-placeholder {
+    min-height: 120px;
+  }
+}

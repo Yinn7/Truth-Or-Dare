@@ -1,0 +1,17 @@
+.saved-questions {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.saved-placeholder {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-block: 2.5rem;
+  text-align: center;
+}
+
+.saved-placeholder p {
+  margin-bottom: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

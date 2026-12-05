@@ -1,0 +1,130 @@
+:root {
+  --alice-blue: #dae8fb;
+  --thistle: #f2d2ff;
+  --pearl-aqua: #75cbd1;
+  --dusk-blue: #3e5ba3;
+  --deep-navy: #0c0d45;
+  --text-muted: #63749a;
+  --surface: #ffffff;
+  --border: #dbe3f4;
+  --card-shadow: 0 12px 32px rgb(12 13 69 / 6%);
+
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--deep-navy);
+  background-color: var(--alice-blue);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgb(242 210 255 / 75%), transparent 55%),
+    linear-gradient(145deg, #f6f9ff, var(--alice-blue));
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--dusk-blue);
+}
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 46px;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: var(--dusk-blue);
+  color: white;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgb(62 91 163 / 18%);
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background-color: var(--deep-navy);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--dusk-blue);
+  outline-offset: 4px;
+}
+
+.page-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.page-heading p:last-child {
+  margin-bottom: 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.625rem;
+  color: var(--dusk-blue);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.panel {
+  padding: 1.5rem;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 18px;
+  background-color: rgb(255 255 255 / 90%);
+  box-shadow: var(--card-shadow);
+}
+
+.page-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 1.25rem;
+  }
+
+  .page-heading {
+    margin-bottom: 1.5rem;
+  }
+}
