@@ -1,6 +1,6 @@
 import sampleQuestions from '../data/sampleQuestions.js'
 
-const API_URL = 'https://api.it-bulls.com/truth-or-dare/v1/truth-or-dare.php'
+const API_URL = '/api/truth-or-dare'
 
 function getSampleQuestion(questionType, previousQuestion) {
   const questions = sampleQuestions[questionType]
@@ -13,15 +13,6 @@ function getSampleQuestion(questionType, previousQuestion) {
 
 export async function getQuestion(gameSettings, questionType, previousQuestion = '') {
   const { mode, stage } = gameSettings
-  const apiKey = import.meta.env.VITE_RAPIDAPI_KEY
-
-  if (!apiKey) {
-    return {
-      text: getSampleQuestion(questionType, previousQuestion),
-      source: 'sample',
-    }
-  }
-
   const parameters = new URLSearchParams({
     game: mode,
     mode: questionType,
@@ -30,12 +21,7 @@ export async function getQuestion(gameSettings, questionType, previousQuestion =
   })
 
   try {
-    const response = await fetch(`${API_URL}?${parameters}`, {
-      headers: {
-        'X-RapidAPI-Key': apiKey,
-        'X-RapidAPI-Host': 'api.it-bulls.com',
-      },
-    })
+    const response = await fetch(`${API_URL}?${parameters}`)
 
     const data = await response.json()
 
