@@ -189,11 +189,3 @@ Mocked responses check application behavior; they do not verify Firebase Console
 7. In a rule simulator/emulator, test signed-out and different-UID get/create/update/delete attempts on both `users/UID` and `users/UID/savedQuestions/QUESTION_ID`: all must be denied. The matching UID should be allowed. Do not loosen rules to make the UI work.
 8. Use a second account and verify it loads only its own preferences. In a development test document, try malformed preferences and confirm Load rejects them without replacing current settings.
 9. Check both pages at desktop and phone sizes. Use Tab, Shift+Tab, Enter, and Space to operate forms and buttons. Confirm labels, focus, errors, and success messages are readable.
-
-## AI-assisted development record
-
-- 2026-12-04: Codex inspected the existing foundation and Git state, updated main, established the requested `setup` branch and upstream, and implemented Stella's setup/authentication/preferences work.
-- Stella explicitly approved changes to the shared `App.jsx` and `README.md`. Jiayin's files, shared routing/data format, palette, and Firebase configuration were preserved.
-- AI assistance covered JSX event handlers/state, page CSS based on supplied screenshots, Firebase integration, a local security-rule proposal, documentation, and build/lint/browser checks.
-- Real backend/rule validation remains a manual task. Students should review and understand the code, record their own subsequent changes and tests, and adapt this record to the course submission requirements.
-- No implementation commit, push, merge, production rule deployment, or new Firebase project was performed.
