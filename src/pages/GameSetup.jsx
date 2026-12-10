@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { auth } from '../firebase.js'
+import JokeChallenge from '../components/JokeChallenge.jsx'
 import { levelsByMode, loadPreferences, savePreferences, validatePreferences } from '../preferences.js'
 import './GameSetup.css'
 
@@ -126,6 +127,8 @@ function GameSetup({ gameSettings, setGameSettings, user, authLoading }) {
         <h1>Truth or Dare</h1>
         <p>Set up your group and choose how bold you want to go.</p>
       </div>
+
+      <JokeChallenge />
 
       <form onSubmit={startGame} noValidate>
         <fieldset className="setup-fields" disabled={busy}>
