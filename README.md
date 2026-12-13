@@ -119,6 +119,12 @@ import { auth, db } from '../firebase.js'
 
 Local environment files, `node_modules`, and `dist` are ignored by Git. `.env.example` contains only blank fields. Vite includes `VITE_` values in browser code, so these variables must never hold private credentials, service account keys, passwords, or RapidAPI secrets.
 
+## Joke API configuration
+
+The optional warm-up joke uses the RapidAPI Jokes API through the local `/api/jokes` Vite proxy. Add your subscribed RapidAPI key to `.env.local` as `RAPIDAPI_KEY`; do not use a `VITE_` prefix. `RAPIDAPI_JOKES_HOST` defaults to `jokes-api-dad-jokes-puns-programming-more.p.rapidapi.com` and can be changed to the host value supplied by RapidAPI.
+
+The client requests one safe dad joke at a time. If the API is unavailable, invalid, rate-limited, or not configured, it shows a local fallback joke instead. Vite's proxy exists only during local development: before deployment, provide an equivalent server-side or serverless `/api/jokes` proxy that injects the two RapidAPI headers without exposing `RAPIDAPI_KEY` to the browser.
+
 ### Console tasks to review and complete
 
 1. In the existing project, open Authentication > Sign-in method and enable Email/Password if it is not already enabled. Its actual Console status has not been verified. See [Firebase email/password setup](https://firebase.google.com/docs/auth/web/password-auth).
