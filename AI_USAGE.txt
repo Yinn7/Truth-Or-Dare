@@ -1,0 +1,27 @@
+AI Use Statement
+
+Stella Huang
+
+I used ChatGPT to help brainstorm project ideas, plan the project 
+structure, and organize our collaboration. I used Codex to assist 
+with implementing, debugging, and reviewing my React and Firebase 
+code, including the Game Setup page, user authentication, and saving 
+and loading game preferences. I also used AI to help troubleshoot 
+technical issues, improve the UI layout, and refine the user 
+interactions. For the project documentation, I used ChatGPT to 
+organize and polish the midpoint report. For the final demo video, 
+I used ChatGPT to develop the user scenario, organize the 
+demonstration sequence, and refine the English narration.
+
+Jiayin Yu
+
+I used ChatGPT to help plan the page structure, organize my development 
+tasks, and refine the gameplay interaction logic. I used Codex to 
+assist with implementing, debugging, and reviewing the Gameplay and 
+Saved Questions features, including external API integration, player 
+rotation, round tracking, and Firebase data storage. AI also helped 
+me understand and resolve the Cross-Origin Resource Sharing (CORS) 
+issue using a Vite proxy. I used ChatGPT to organize and polish the 
+midpoint report, review the final submission requirements, and 
+refine the English narration. I also used AI image generation to 
+create illustrations for the mobile demonstration of the final video.
